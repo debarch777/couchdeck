@@ -22,13 +22,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android 36 Platform & Build Tools 35
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-36" "platforms;android-34" "build-tools;35.0.0"
+          SDK_MGR="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK_MGR" --licenses >/dev/null || true
+          "$SDK_MGR" "platforms;android-36" "platforms;android-34" "build-tools;35.0.0"
 
       - name: Build FireInput + FireStream DEX
         run: |
