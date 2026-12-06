@@ -1,0 +1,10 @@
+android/build/
+android/*.apk
+android/*.idsig
+android/*.keystore
+helper/build/
+helper/test_out/
+*.log
+*.class
+__pycache__/
+.DS_Store
